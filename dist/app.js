@@ -2,6 +2,7 @@ import { drawNames, createGiftHash, readGiftHash } from "./draw.js";
 import { downloadEnvelope } from "./envelope.js";
 
 const byId = id => document.getElementById(id);
+const offline = location.protocol === "file:";
 const storageKey = "secret-santa.exchange.v1";
 const newExchange = () => ({ members: [], envelopes: [] });
 let exchange = newExchange();
@@ -171,7 +172,8 @@ function renderExchange() {
     const row = node("li", "entry-row");
     const actions = node("span", "row-actions");
     const copy = action("copy", "Copy gift link for " + member.name, "secondary-button", () => copyLink(member.name, hash, copy), "Copy link");
-    actions.append(copy, action("download", "Download envelope for " + member.name, "secondary-button", async () => {
+    if (!offline) actions.append(copy);
+    actions.append(action("download", "Download envelope for " + member.name, "secondary-button", async () => {
       try {
         await downloadEnvelope(member.name, hash);
         tell("notice", "Envelope downloaded for " + member.name + ".");
@@ -427,4 +429,7 @@ window.addEventListener("storage", event => {
     renderExchange();
   }
 });
+if (offline) {
+  tell("envelope-hint", "Save each giver’s envelope and send them the file. It opens in a browser, even offline. Anyone holding the file can reveal that assignment.");
+}
 route();

@@ -1,10 +1,14 @@
 # North Pole Post
 
-A Secret Santa organizer for your family. Add each person, mark the couples, and draw names. Everyone gives once and receives once. Both partners in a couple are excluded from drawing each other, and nobody draws their own name. If the group has no possible draw, the organizer asks you to adjust the list.
+[Open the family Secret Santa organizer](https://coreyphillips.github.io/secret-santa/). Add each person, mark the couples, and draw names. Everyone gives once and receives once. Both partners in a couple are excluded from drawing each other, and nobody draws their own name. If the group has no possible draw, the organizer asks you to adjust the list.
 
 ## Run it privately
 
-From the project directory, start a local server with Python 3.
+[Download the standalone organizer](https://github.com/coreyphillips/secret-santa/raw/refs/heads/main/North%20Pole%20Post.html) and open it in your browser. Keep it in the same location to keep using that browser’s saved exchange. Use **Save file** to give each person their envelope. You can also share the saved envelope through a file-sharing service and give only its recipient access to that link.
+
+If you edit the source, run `npm run offline` with Node.js to rebuild the standalone organizer.
+
+To use the web version locally, start a server with Python 3.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
@@ -18,10 +22,8 @@ After the draw, copy each giver's personal link and send it directly to them. Wh
 
 A link works wherever its website is accessible. Localhost links point to the recipient's own device, and an owner-only website requires access to that host. To keep the website private, download each person's self-contained HTML envelope and send the file directly. They can open it in a browser, even offline.
 
-## Publish to GitHub Pages later
+## Update GitHub Pages
 
-The site is ready for [coreyphillips.github.io/secret-santa/](https://coreyphillips.github.io/secret-santa/). A personal GitHub Pages site is public when published, including when its source repository is private. Keep Pages disabled until you're ready to share the website. Publishing uploads the static files in `dist/`. Your organizer's browser storage stays on its original host. [GitHub Pages visibility and plan requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+The public site runs at [coreyphillips.github.io/secret-santa/](https://coreyphillips.github.io/secret-santa/). Each organizer’s family list and draw stay in their own browser. Publishing uploads only the static app in `dist/`.
 
-1. In the `coreyphillips/secret-santa` repository, open **Settings > Pages** and select **GitHub Actions** as the source.
-2. In **Actions**, select **Publish to GitHub Pages**, choose **Run workflow**, and run it from the intended branch.
-3. Open the deployment URL once the workflow succeeds. Run the workflow again whenever you want to publish an update.
+After pushing changes to `main`, go to **Actions > Publish to GitHub Pages > Run workflow**. Select `main` and run it. The repository uses **GitHub Actions** as its Pages source, and updates publish when you run this workflow.
