@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174337">
+  <meta name="description" content="Draw family Secret Santa names and deliver a personal holiday envelope to every giver.">
+  <meta name="referrer" content="no-referrer">
+  <title>Secret Santa | North Pole Post</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C5 9 5 3 8 3c2 0 4 6 4 6s2-6 4-6c3 0 3 6-4 6Z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .8c0 2-2.5 2.1-2.5 4M12 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M2.6 20v-2.2a6.4 6.4 0 0 1 12.8 0V20M16 5c4.5.2 4.5 6.3.2 6.7M17.3 14a5.3 5.3 0 0 1 4.1 5.6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M4.7 21v-2.5a7.3 7.3 0 0 1 14.6 0V21"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.4 5.3a5.2 5.2 0 0 0-7.4 0l-1 1.1-1-1.1a5.2 5.2 0 0 0-7.4 7.4L12 21l8.4-8.3a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.3" width="13" height="10.2" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m3 19 11-11 3 3L6 22zM11.5 10.5l3 3M5 1.6l.8 2.6 2.6.8-2.6.8L5 8.4l-.8-2.6L1.6 5l2.6-.8zM18 1v4M16 3h4M20 15v4M18 17h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M18.5 9.5c0 5-6.5 11-6.5 11s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0Z"/><circle cx="12" cy="9.5" r="2"/></symbol>
+    <symbol id="sprig" viewBox="0 0 80 56"><g stroke="#34634c" stroke-width="2" fill="#5b8663"><path d="M35 39Q14 40 8 19q5 4 9 1l-1-8 8 6 3-7q4 10 6 11l4-3q3 11-2 20Z"/><path d="M39 37Q42 17 65 10l-4 8 6 2-7 4 5 3-9 3 2 4q-8 0-10 3l1 3Z"/></g><path d="m14 20 24 21 23-26" stroke="#b8b88d" fill="none"/><g fill="#b43d38"><circle cx="34" cy="41" r="5"/><circle cx="42" cy="39" r="5"/><circle cx="40" cy="46" r="5"/></g></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span><span>North Pole Post</span></div>
+      <button class="help-button" id="help-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>How it works</button>
+    </div>
+  </header>
+  <main id="organizer" class="wrap" hidden>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✧</span><span>✦</span></div>
+      <div class="hero-copy">
+        <p class="hero-kicker"><span></span> Family gift exchange</p>
+        <h1 id="page-title">Secret <em>Santa</em></h1>
+        <p class="hero-description">Gather your family, draw names, and deliver a little Christmas magic in a secret envelope.</p>
+      </div>
+      <div class="hero-art"><img src="./assets/gifts.webp" alt="" width="1050" height="700"></div>
+    </section>
+    <div class="workbench">
+      <section class="editor" aria-label="Exchange organizer">
+        <div class="tabs" role="tablist" aria-label="Exchange setup">
+          <button id="family-tab" role="tab" aria-selected="true" aria-controls="family-panel"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Family list</button>
+          <button id="couples-tab" role="tab" aria-selected="false" aria-controls="couples-panel" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Couples</button>
+          <button id="envelopes-tab" role="tab" aria-selected="false" aria-controls="envelopes-panel" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Envelopes</button>
+        </div>
+        <section id="family-panel" class="panel" role="tabpanel" aria-labelledby="family-tab">
+          <h2>The family list</h2>
+          <p class="intro">Who’s joining the exchange this year?</p>
+          <form id="name-form" class="name-form">
+            <label for="name" class="sr-only">Family member’s name</label>
+            <input id="name" placeholder="Enter a name" maxlength="80" autocomplete="off" aria-describedby="family-feedback">
+            <button class="green-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add name</button>
+          </form>
+          <p id="family-feedback" class="feedback" role="status"></p>
+          <ul id="family-list" class="entry-list"></ul>
+          <div class="empty" id="family-empty">
+            <div class="little-letter" aria-hidden="true"><span class="spark first">✦</span><span class="spark second">✧</span><svg viewBox="0 0 88 70"><g transform="rotate(-10 43 40)" stroke="#925546" stroke-width="1.7" stroke-linejoin="round"><rect x="13" y="19" width="62" height="41" rx="3" fill="#f2d1b7"/><path d="m14 58 23-21m37 21L51 37" fill="none"/><path d="m14 20 28 23q2 1 4-1l28-21" fill="#f8dfc8"/></g></svg><svg class="seal-sprig" viewBox="0 0 80 56"><use href="#sprig"/></svg></div>
+            <h3>Your list is waiting</h3><p>Add the first name to get the festivities started.</p>
+          </div>
+        </section>
+        <section id="couples-panel" class="panel" role="tabpanel" aria-labelledby="couples-tab" hidden>
+          <h2>Keep couples apart</h2><p class="intro">Pair up partners here so they can’t draw each other.</p>
+          <form id="couple-form" class="couple-form">
+            <label><span>First partner</span><select id="partner-one"></select></label>
+            <label><span>Second partner</span><select id="partner-two"></select></label>
+            <button class="green-button" type="submit" id="add-couple"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add couple</button>
+          </form>
+          <p id="couple-feedback" class="feedback" role="status"></p><ul id="couple-list" class="entry-list"></ul>
+          <div class="empty" id="couple-empty"><span class="empty-icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3>No couples yet</h3><p>Add partners from your family list to keep their gifts a surprise.</p></div>
+        </section>
+        <section id="envelopes-panel" class="panel" role="tabpanel" aria-labelledby="envelopes-tab" hidden>
+          <h2>Secret envelopes</h2><p class="intro">A personal delivery for each Secret Santa.</p>
+          <p id="envelope-hint" class="envelope-hint" hidden>Send each giver their own link. On a private host, download their envelope and send the file directly. Anyone holding an envelope can open it.</p>
+          <ul id="envelope-list" class="entry-list"></ul>
+          <div class="empty" id="envelopes-empty"><span class="empty-icon"><svg class="icon"><use href="#i-mail"/></svg></span><h3>No mail just yet</h3><p>Draw names to seal one envelope for each family member.</p></div>
+        </section>
+      </section>
+      <aside class="summary" aria-labelledby="summary-title">
+        <div class="summary-top"><div><p class="overline">Organizer’s desk</p><h2 id="summary-title">Draw summary</h2></div>
+          <div class="postage" aria-hidden="true"><div class="stamp-inner"><span>POST</span><svg viewBox="0 0 34 42"><path d="m18 2 3 8h-2l5 8h-3l6 8h-4l6 8H6l6-8H8l6-8h-4l6-8h-2Z" fill="currentColor"/><path d="M16 32h3v7h-3z" fill="currentColor"/></svg></div></div>
+        </div>
+        <dl class="stats">
+          <div><dt><svg class="icon"><use href="#i-users"/></svg>Family members</dt><dd id="member-count">0</dd></div>
+          <div><dt><svg class="icon"><use href="#i-heart"/></svg>Excluded couples</dt><dd id="couple-count">0</dd></div>
+          <div><dt><svg class="icon"><use href="#i-mail"/></svg>Draw status</dt><dd class="status" id="draw-state">Not drawn</dd></div>
+        </dl>
+        <button class="red-button draw-button" id="draw-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg><span id="draw-label">Draw names</span></button>
+        <p id="draw-feedback" class="feedback" role="status"></p>
+        <button class="text-button edit" id="edit-button" type="button" hidden>Edit this exchange</button>
+        <p class="local-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Saved in this browser</p>
+      </aside>
+    </div>
+  </main>
+  <main id="reveal" class="wrap reveal" hidden>
+    <div id="gift-sealed" class="gift-card">
+      <div class="big-envelope" aria-hidden="true"><div class="wax">N</div></div>
+      <p class="overline">Special delivery for</p><h1 id="gift-to"></h1>
+      <p>Your Secret Santa assignment is sealed inside.</p>
+      <button id="reveal-button" class="red-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Open my envelope</button>
+    </div>
+    <div id="gift-open" class="gift-card" hidden>
+      <img class="reveal-art" src="./assets/gifts.webp" alt="" width="1050" height="700">
+      <p class="overline">You’re the Secret Santa for</p><h1 id="gift-recipient"></h1><p>Happy gifting. Your secret is safe here.</p>
+      <button id="gift-hide" type="button" class="secondary-button"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Close envelope</button>
+    </div>
+    <section id="gift-error" class="gift-card" hidden><h1>Incomplete delivery</h1><p>This envelope couldn’t be opened. Ask your organizer for a fresh copy of your complete link.</p></section>
+  </main>
+  <noscript><p class="wrap">Turn on JavaScript in your browser to use the family organizer.</p></noscript>
+  <footer class="wrap footer"><span>North Pole Post</span><svg aria-hidden="true" viewBox="0 0 80 56"><use href="#sprig"/></svg><span>Family Gift Exchange</span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="modal-heading"><p class="overline">North Pole Post</p><button type="button" id="close-help" class="icon-button" aria-label="Close help"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <h2 id="help-title">How it works</h2>
+    <p class="recipient-help">This envelope is addressed to you. Open it to see who you’re shopping for. You can close it and use the same link again when you need a reminder.</p>
+    <ol class="help-steps"><li><strong>Make the family list.</strong> Add each giver by name. Use a last initial if two people share a first name.</li><li><strong>Mark the couples.</strong> Select both partners under Couples. They’ll be excluded from drawing each other.</li><li><strong>Draw and deliver.</strong> Copy each giver’s envelope link. On an owner-only site, send the downloadable envelope file so they can open it anywhere.</li></ol>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-title"><p class="overline">Edit exchange</p><h2 id="edit-title">Start a new draw?</h2><p>Your family list and couples will stay here. Any envelopes already sent will still open with their original assignments.</p><div class="dialog-actions"><button id="cancel-edit" class="secondary-button" type="button">Keep draw</button><button id="confirm-edit" class="red-button" type="button">Edit family list</button></div></dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title"><p class="overline">Special delivery</p><h2 id="copy-title">Copy the envelope link</h2><label for="copy-url">Send this complete link to its giver.</label><input id="copy-url" readonly><button class="green-button" type="button" id="close-copy">Done</button></dialog>
+  <p id="notice" class="sr-only" role="status"></p><div id="confetti" aria-hidden="true"></div>
+</body>
+</html>

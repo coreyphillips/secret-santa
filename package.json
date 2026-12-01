@@ -1,0 +1,8 @@
+{
+  "name": "north-pole-post",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
